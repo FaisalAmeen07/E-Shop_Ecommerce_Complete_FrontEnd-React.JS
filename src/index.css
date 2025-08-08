@@ -1,0 +1,19 @@
+@import "tailwindcss";
+.active {
+  border-bottom: 3px solid #1A20E1; /* Tailwind's red-500 */
+  transition: all 0.3s ease;
+}
+
+/* carousel arrow  */
+.arrows{
+  height: 40px;
+  width: 40px;
+  margin: 1px;
+}
+
+input {
+  background-color: #ffffff;
+  accent-color: #1A20E1;
+  border: 1px solid #ccc;
+  color: #333;
+}
