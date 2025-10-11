@@ -5,18 +5,16 @@ export const DataContext = createContext(null);
 
 export const DataProvider = ({ children }) => {
   const [data, setData] = useState();
-
-  // fetching all products from api
   const fetchAllProducts = async () => {
     try {
       const res = await axios.get(
-        "https://fakestoreapi.in/api/products?limit=150"
-      );
+        "https://dummyjson.com/products?limit=150"      );
 
       console.log("Fetched products:", res.data);
 
-      const productsData = res.data.products; // ✅ Correct: access `.products`
-      setData(productsData); // set data as array only
+      // The fakestoreapi.com response is just an array (not inside `.products`)
+      const productsData = res.data.products // ✅ no `.products`
+      setData(productsData);
     } catch (error) {
       console.error("API error:", error);
     }

@@ -2,7 +2,18 @@ import React from "react";
 import TextField from "@mui/material/TextField";
 import { getData } from "../context/DataContext";
 
-const FilterSection = ({search, setSearch, brand, setBrand, priceRange, setPriceRange, category, setCategory, handleBrandChange, handleCategoryChange}) => {
+const FilterSection = ({
+  search,
+  setSearch,
+  brand,
+  setBrand,
+  priceRange,
+  setPriceRange,
+  category,
+  setCategory,
+  handleBrandChange,
+  handleCategoryChange,
+}) => {
   const { categoryOnlyData, brandOnlyData } = getData();
   return (
     <div className="bg-gray-100 mt-10 p-4 rounded-md h-max hidden md:block">
@@ -16,7 +27,7 @@ const FilterSection = ({search, setSearch, brand, setBrand, priceRange, setPrice
       {/* category only data */}
       <h1 className="mt-5 font-semibold text-xl">Category</h1>
       <div className="flex flex-col gap-2 mt-3">
-        {categoryOnlyData?.map((item, index) => {
+        {categoryOnlyData?.slice(0, 10).map((item, index) => {
           return (
             <div key={index} className="flex gap-2">
               <input
@@ -41,8 +52,8 @@ const FilterSection = ({search, setSearch, brand, setBrand, priceRange, setPrice
         >
           {brandOnlyData?.map((item, index) => {
             return (
-              <option key={index} value={item}>
-                {item.toUpperCase()}
+              <option key={index} value={item || ""}>
+                {(item || "").toUpperCase()}
               </option>
             );
           })}

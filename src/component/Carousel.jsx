@@ -56,7 +56,7 @@ const Carousel = () => {
                                     <button className='bg-gradient-to-r from-[#1A20E1] to-[#1796df] text-white px-3 py-2 rounded-md cursor-pointer mt-2'>Shop Now</button>
                                 </div>
                                 <div>
-                                    <img src={item.image} alt={item.title} className='rounded-full w-[450px] hover:scale-105 transition-all shadow-2xl shadow-[#1A20E1]'/>
+                                    <img src={item.thumbnail} alt={item.title} className=' bg-amber-50 rounded-full w-[450px] hover:scale-105 transition-all shadow-2xl shadow-[#1A20E1]'/>
                                 </div>
                             </div>
                         </div>

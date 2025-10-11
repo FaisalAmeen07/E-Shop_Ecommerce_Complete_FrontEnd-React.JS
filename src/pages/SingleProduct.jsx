@@ -3,21 +3,24 @@ import { useParams } from "react-router-dom";
 import Loading from "../assets/Loading4.webm";
 import Breadcrums from "../component/Breadcrums";
 import axios from "axios";
-import { IoCartOutline } from 'react-icons/io5';
+import { IoCartOutline } from "react-icons/io5";
+import { useCart } from "../context/CartContext";
 
 const SingleProduct = () => {
-  const [SingleProduct, setSingleProduct] = useState("");
+   const [quantity, setQuantity] = useState(1);
+  const { addToCart } = useCart();
+  const [SingleProduct, setSingleProduct] = useState(null);
   const params = useParams();
   console.log(params);
 
   const getSingleProduct = async () => {
     try {
       const res = await axios.get(
-        `https://fakestoreapi.in/api/products/${params.id}`
+        `https://dummyjson.com/products/${params.id}`
       );
-      const product = res.data.product;
+      const product = res.data;
       setSingleProduct(product);
-      console.log(product);
+      console.log(res.data);
     } catch (error) {
       console.log(error);
     }
@@ -26,7 +29,18 @@ const SingleProduct = () => {
   useEffect(() => {
     getSingleProduct();
   }, []);
-   const OriginalPrice = Math.round(SingleProduct.price + (SingleProduct.price * SingleProduct.discount / 100))
+  const OriginalPrice = SingleProduct
+    ? Math.round(
+        SingleProduct.price +
+          (SingleProduct.price * SingleProduct.discountPercentage) / 100
+      )
+    : 0;
+    const handleQuantityChange = (e) => {
+    const value = Number(e.target.value);
+    if (value >= 1) {
+      setQuantity(value); // state update hoga
+    }
+  };
   return (
     <>
       {SingleProduct ? (
@@ -36,7 +50,7 @@ const SingleProduct = () => {
             {/* product image */}
             <div className="w-full">
               <img
-                src={SingleProduct.image}
+                src={SingleProduct.thumbnail}
                 alt={SingleProduct.title}
                 className="rounded-2xl w-full object-cover"
               />
@@ -56,27 +70,28 @@ const SingleProduct = () => {
                   ${OriginalPrice}
                 </span>{" "}
                 <span className="bg-[#1A20E1] text-white px-4 py-2 rounded-full">
-                  {SingleProduct.discount}% discount
+                  {SingleProduct.discountPercentage}% discount
                 </span>
               </p>
               <p className="text-gray-600">{SingleProduct.description}</p>
 
               {/* qunatity selector */}
               <div className="flex items-center gap-4">
-                <label htmlFor="" className="text-sm font-medium text-gray-700">
+                <label className="text-sm font-medium text-gray-700">
                   Quantity:
                 </label>
                 <input
                   type="number"
                   min={1}
-                  value={1}
-                  className="w-20 border border-gray-300 rounded-lg px-3 py-1 focus:outline-none focus:ring-2 foucs:ring-red-500"
+                  value={quantity} // state se bind
+                  onChange={handleQuantityChange} // event handler
+                  className="w-20 border border-gray-300 rounded-lg px-3 py-1 focus:outline-none focus:ring-2 focus:ring-red-500"
                 />
               </div>
 
               <div className="flex gap-4 mt-4">
                 <button
-                  onClick={() => addToCart(SingleProduct)}
+                   onClick={() => addToCart({ ...SingleProduct, quantity })}
                   className="px-6 flex gap-2 py-2 text-lg bg-[#1A20E1] text-white rounded-md"
                 >
                   <IoCartOutline className="w-6 h-6" /> Add to Cart
